@@ -1,0 +1,109 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.2.19-2",
+    "lastTouchedAt": "{{.LastTouchedAt}}"
+  },
+  "wizard": {
+    "lastRunAt": "{{.LastRunAt}}",
+    "lastRunVersion": "2026.2.19-2",
+    "lastRunCommand": "onboard",
+    "lastRunMode": "local"
+  },
+  "auth": {
+    "profiles": {
+      "{{.AuthProvider}}:default": {
+        "provider": "{{.AuthProvider}}",
+        "mode": "oauth"
+      }
+    }
+  },
+  "models": {
+    "providers": {
+      "{{.ModelProviderKey}}": {
+        "baseUrl": "{{.BaseURL}}",
+        "apiKey": "{{.APIKey}}",
+        "api": "{{.APIType}}",
+        "models": [
+          {{range $index, $model := .Models}}
+          {{if $index}},{{end}}
+          {
+            "id": "{{$model.ID}}",
+            "name": "{{$model.Name}}",
+            "reasoning": {{$model.Reasoning}},
+            "input": [{{range $i, $input := $model.Input}}{{if $i}},{{end}}"{{$input}}"{{end}}],
+            "cost": {
+              "input": {{$model.Cost.Input}},
+              "output": {{$model.Cost.Output}},
+              "cacheRead": {{$model.Cost.CacheRead}},
+              "cacheWrite": {{$model.Cost.CacheWrite}}
+            },
+            "contextWindow": {{$model.ContextWindow}},
+            "maxTokens": {{$model.MaxTokens}}
+          }
+          {{end}}
+        ]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "{{.PrimaryModel}}"
+      },
+      "models": {
+        {{range $modelID, $modelConfig := .AgentModels}}
+        "{{$modelID}}": {
+          {{if $modelConfig.Alias}}"alias": "{{$modelConfig.Alias}}"{{end}}
+        },
+        {{end}}
+        "default": {}
+      },
+      "workspace": "{{.WorkspacePath}}",
+      "compaction": {
+        "mode": "safeguard"
+      }
+    }
+  },
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto",
+    "restart": true
+  },
+  "gateway": {
+    "port": 18789,
+    "mode": "local",
+    "bind": "loopback",
+    "auth": {
+      "mode": "token",
+      "token": "{{.GatewayToken}}"
+    },
+    "tailscale": {
+      "mode": "off",
+      "resetOnExit": false
+    },
+    "nodes": {
+      "denyCommands": [
+        "camera.snap",
+        "camera.clip",
+        "screen.record",
+        "calendar.add",
+        "contacts.add",
+        "reminders.add"
+      ]
+    }
+  },
+  "skills": {
+    "entries": {
+      "weather": {
+        "enabled": true
+      }
+    }
+  },
+  "plugins": {
+    "entries": {
+      "{{.AuthProvider}}-auth": {
+        "enabled": true
+      }
+    }
+  }
+}

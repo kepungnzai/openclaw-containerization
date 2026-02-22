@@ -1,0 +1,19 @@
+# Development overlay with local image references
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: openclaw-deployer
+
+resources:
+  - ../base
+
+images:
+  - name: openclaw-deployer-backend
+    newName: openclaw-deployer-backend
+    newTag: latest
+  - name: openclaw-deployer-worker
+    newName: openclaw-deployer-worker
+    newTag: latest
+  - name: openclaw-deployer-frontend
+    newName: openclaw-deployer-frontend
+    newTag: latest

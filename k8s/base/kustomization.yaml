@@ -1,0 +1,23 @@
+# Kustomization file for base configuration
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: openclaw-deployer
+
+resources:
+  - namespace.yaml
+  - azure-secret.yaml
+  - backend.yaml
+  - worker.yaml
+  - frontend.yaml
+  - kubeconfig.yaml
+
+commonLabels:
+  app.kubernetes.io/name: openclaw-deployer
+  app.kubernetes.io/part-of: openclaw-deployer
+
+# Note: Before applying, update the azure-servicebus-secret with your actual Azure Service Bus credentials
+# kubectl create secret generic azure-servicebus-secret -n openclaw-deployer \
+#   --from-literal=AZURE_SERVICEBUS_CONNECTION_STRING="your-connection-string" \
+#   --from-literal=AZURE_SERVICEBUS_QUEUE_NAME="openclaw-create-request-queue" \
+#   --from-literal=AZURE_USE_DEFAULT_CREDENTIAL="false"

@@ -1,0 +1,22 @@
+# OpenClaw Container Deployer
+node_modules/
+build/
+dist/
+*.log
+.env
+.env.local
+.DS_Store
+bin/
+vendor/
+coverage/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.openclaw/
+kubeconfig
+*.key
+*.pem
+*.crt
+*.orig

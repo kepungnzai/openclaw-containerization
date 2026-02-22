@@ -1,0 +1,38 @@
+# Production overlay with custom image tags and replicas
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: openclaw-deployer
+
+resources:
+  - ../base
+
+images:
+  - name: openclaw-deployer-backend
+    newName: your-registry/openclaw-deployer-backend
+    newTag: v1.0.0
+  - name: openclaw-deployer-worker
+    newName: your-registry/openclaw-deployer-worker
+    newTag: v1.0.0
+  - name: openclaw-deployer-frontend
+    newName: your-registry/openclaw-deployer-frontend
+    newTag: v1.0.0
+
+patches:
+  # Increase backend replicas for production
+  - patch: |-
+      - op: replace
+        path: /spec/replicas
+        value: 3
+    target:
+      kind: Deployment
+      name: backend
+
+  # Increase worker replicas for higher throughput
+  - patch: |-
+      - op: replace
+        path: /spec/replicas
+        value: 2
+    target:
+      kind: Deployment
+      name: worker

@@ -1,0 +1,2 @@
+# Remove RabbitMQ from base resources
+# Azure Service Bus is used instead - configure via azure-secret.yaml
